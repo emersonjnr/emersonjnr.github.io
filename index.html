@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Emerson Junior · Engenheiro de IA</title>
+<meta name="description" content="Portfólio de Emerson Junior, Engenheiro de IA: agentes de IA, RAG, Azure e Power Platform.">
+<meta name="theme-color" content="#6366f1">
+<style>
+  :root{
+    --bg:#0b0d17; --bg2:#121527; --card:#161a30; --line:#252a48;
+    --txt:#e6e8f2; --muted:#9aa0bd; --accent:#6366f1; --accent2:#a5b4fc;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--txt);line-height:1.6}
+  a{color:var(--accent2);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+
+  /* NAV */
+  nav{position:sticky;top:0;z-index:10;background:rgba(11,13,23,.85);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;justify-content:space-between;align-items:center;height:60px}
+  nav .logo{font-weight:700;color:var(--txt)}
+  nav .logo span{color:var(--accent)}
+  nav ul{display:flex;gap:22px;list-style:none;font-size:.92rem}
+  nav ul a{color:var(--muted)}
+  nav ul a:hover{color:var(--txt);text-decoration:none}
+
+  /* HERO */
+  .hero{padding:90px 0 70px}
+  .hero .wrap{display:grid;grid-template-columns:1fr 260px;gap:48px;align-items:center}
+  .tag{display:inline-block;font-size:.8rem;color:var(--accent2);border:1px solid var(--line);background:var(--bg2);padding:4px 12px;border-radius:99px;margin-bottom:18px}
+  h1{font-size:clamp(2.2rem,5vw,3.3rem);line-height:1.15;margin-bottom:14px}
+  h1 span{color:var(--accent)}
+  .hero p{color:var(--muted);font-size:1.08rem;max-width:560px;margin-bottom:28px}
+  .btns{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{padding:11px 20px;border-radius:10px;font-weight:600;font-size:.95rem;border:1px solid var(--line);color:var(--txt);background:var(--bg2)}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  .btn:hover{text-decoration:none;filter:brightness(1.12)}
+  .photo{width:260px;height:260px;border-radius:50%;border:3px solid var(--accent);overflow:hidden;background:linear-gradient(135deg,#312e81,#6366f1);display:flex;align-items:center;justify-content:center;font-size:4.5rem;font-weight:800;color:#fff;box-shadow:0 0 60px rgba(99,102,241,.35)}
+  .photo img{width:100%;height:100%;object-fit:cover}
+
+  /* SECTIONS */
+  section{padding:70px 0;border-top:1px solid var(--line)}
+  h2{font-size:1.7rem;margin-bottom:8px}
+  .sub{color:var(--muted);margin-bottom:36px}
+
+  /* SOBRE */
+  .about{display:grid;grid-template-columns:1.4fr 1fr;gap:40px}
+  .about p{color:var(--muted);margin-bottom:14px}
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+  .stat b{display:block;font-size:1.6rem;color:var(--accent2)}
+  .stat small{color:var(--muted)}
+
+  /* PROJETOS */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column;transition:.2s}
+  .card:hover{border-color:var(--accent);transform:translateY(-3px)}
+  .card .kind{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--accent2);margin-bottom:8px}
+  .card h3{font-size:1.15rem;margin-bottom:10px}
+  .card p{color:var(--muted);font-size:.94rem;margin-bottom:14px;flex:1}
+  .result{font-size:.88rem;background:rgba(99,102,241,.12);border-left:3px solid var(--accent);padding:8px 12px;border-radius:6px;margin-bottom:14px;color:var(--txt)}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+  .chip{font-size:.75rem;padding:3px 10px;border-radius:99px;background:var(--bg2);border:1px solid var(--line);color:var(--muted)}
+  .links{display:flex;gap:16px;font-size:.9rem;font-weight:600}
+  .wip{color:var(--muted);font-weight:400;font-style:italic}
+
+  /* TRAJETORIA */
+  .timeline{border-left:2px solid var(--line);margin-left:8px}
+  .item{position:relative;padding:0 0 30px 28px}
+  .item::before{content:"";position:absolute;left:-8px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--accent)}
+  .item .when{font-size:.85rem;color:var(--accent2)}
+  .item h3{font-size:1.08rem}
+  .item .where{color:var(--muted);font-size:.92rem;margin-bottom:6px}
+  .item p{color:var(--muted);font-size:.93rem}
+
+  /* SKILLS */
+  .skills{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
+  .skill{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+  .skill h3{font-size:1rem;margin-bottom:12px}
+
+  /* FORMACAO */
+  .edu{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  .edu ul{list-style:none}
+  .edu li{padding:10px 0;border-bottom:1px solid var(--line);color:var(--muted)}
+  .edu li b{color:var(--txt);display:block}
+
+  /* CONTATO */
+  .contact{text-align:center}
+  .contact p{color:var(--muted);max-width:520px;margin:0 auto 26px}
+  .contact .btns{justify-content:center}
+  footer{text-align:center;color:var(--muted);font-size:.85rem;padding:30px 0;border-top:1px solid var(--line)}
+
+  @media (max-width:800px){
+    nav ul{display:none}
+    .hero{padding:50px 0}
+    .hero .wrap{grid-template-columns:1fr;text-align:center}
+    .hero p{margin:0 auto 28px}
+    .btns{justify-content:center}
+    .photo{width:190px;height:190px;font-size:3.4rem;margin:0 auto;order:-1}
+    .about,.edu{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="#" class="logo">Emerson<span>.</span>ai</a>
+    <ul>
+      <li><a href="#sobre">Sobre</a></li>
+      <li><a href="#projetos">Projetos</a></li>
+      <li><a href="#trajetoria">Trajetória</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contato">Contato</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <span class="tag">🤖 Engenheiro de IA · Azure · Power Platform</span>
+      <h1>Olá, eu sou o <span>Emerson Junior</span></h1>
+      <p>Construo agentes de IA que resolvem problemas reais de negócio: sistemas multiagente, RAG e automação inteligente no ecossistema Microsoft. Vim da infraestrutura, então penso no que acontece em produção, não só no protótipo.</p>
+      <div class="btns">
+        <a class="btn primary" href="#projetos">Ver projetos</a>
+        <a class="btn" href="CV_Emerson_Junior.pdf" target="_blank">Baixar CV</a>
+        <a class="btn" href="https://github.com/emersonjnr" target="_blank">GitHub</a>
+        <a class="btn" href="https://www.linkedin.com/in/emersonjnr/" target="_blank">LinkedIn</a>
+      </div>
+    </div>
+    <!-- FOTO embutida no próprio arquivo -->
+    <div class="photo"><img src="data:image/jpeg;base64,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" alt="Foto de Emerson Junior" onerror="this.remove();this.parentNode.textContent='EJ'"></div>
+  </div>
+</header>
+
+<section id="sobre">
+  <div class="wrap about">
+    <div>
+      <h2>Sobre mim</h2>
+      <p class="sub">Da infraestrutura à Inteligência Artificial.</p>
+      <p>Comecei no service desk, passei pelo suporte de redes e pelo NOC de uma concessionária de rodovias, monitorando ativos críticos com Zabbix e Grafana. Foi ali que comecei a usar IA para resolver problemas do dia a dia: criei um assistente de troubleshooting com IA local que reduziu horas de diagnóstico manual da equipe.</p>
+      <p>Hoje sou Engenheiro de IA na UPBI (a GyanSys Company), onde desenvolvo um PMO digital multiagente para uma grande empresa do setor de energia, com LangGraph, RAG, Azure e Copilot Studio.</p>
+      <p>Fora do trabalho, aprendo construindo: cada projeto pessoal aqui é um estudo aplicado.</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>60h+</b><small>de trabalho manual economizadas por mês, por profissional de PMO</small></div>
+      <div class="stat"><b>R$ 26 mil</b><small>de economia estimada por ano, por profissional</small></div>
+      <div class="stat"><b>~4h</b><small>semanais poupadas por operador de NOC com IA local</small></div>
+      <div class="stat"><b>212 km</b><small>de infraestrutura de rodovia monitorada no NOC</small></div>
+    </div>
+  </div>
+</section>
+
+<section id="projetos">
+  <div class="wrap">
+    <h2>Projetos</h2>
+    <p class="sub">Trabalho profissional e projetos de estudo.</p>
+    <div class="grid">
+
+      <article class="card">
+        <div class="kind">Profissional · UPBI Data &amp; AI</div>
+        <h3>PMO Digital Multiagente</h3>
+        <p>Agentes especializados para gestão de portfólio de projetos CAPEX: triagem de demandas, geração de documentos e consolidação de status. RAG para busca semântica em templates e histórico, com arquitetura portável entre ambiente local e Azure. Os agentes conversam com o usuário pelo Copilot Studio e Microsoft 365.</p>
+        <div class="result">📉 Mais de 60h mensais de trabalho manual reduzidas por profissional de PMO</div>
+        <div class="chips"><span class="chip">LangGraph</span><span class="chip">RAG</span><span class="chip">Azure OpenAI</span><span class="chip">Azure AI Search</span><span class="chip">Copilot Studio</span><span class="chip">Graph API</span></div>
+        <div class="links"><span class="wip">Projeto de cliente, código privado</span></div>
+      </article>
+
+      <article class="card">
+        <div class="kind">Profissional · CNL Novo Litoral</div>
+        <h3>Assistente de Troubleshooting com IA Local</h3>
+        <p>Assistente que conduz o técnico do NOC por um fluxo guiado de perguntas até a causa raiz de equipamentos offline. Integrado aos alarmes do Zabbix, Grafana e Telegram, consulta uma API de clima para diagnosticar falhas por baixa geração solar e gera relatórios técnicos automaticamente.</p>
+        <div class="result">⏱️ Cerca de 4h por semana economizadas por operador</div>
+        <div class="chips"><span class="chip">Ollama</span><span class="chip">Python</span><span class="chip">PostgreSQL</span><span class="chip">Zabbix</span><span class="chip">Grafana</span></div>
+        <div class="links"><span class="wip">Projeto interno</span></div>
+      </article>
+
+      <article class="card">
+        <div class="kind">Profissional · POC</div>
+        <h3>Chatbot de Suporte com Microsoft Fabric</h3>
+        <p>Prova de conceito de um chatbot que consome documentação técnica para apoiar colaboradores em tempo real. Pipeline Medallion no Fabric integrado ao Power BI (Direct Lake), com um agente ReAct que alterna entre busca semântica e cálculos agregados.</p>
+        <div class="chips"><span class="chip">Microsoft Fabric</span><span class="chip">PySpark</span><span class="chip">Azure AI Search</span><span class="chip">Foundry</span><span class="chip">Function Calling</span></div>
+        <div class="links"><span class="wip">Projeto interno</span></div>
+      </article>
+
+      <article class="card">
+        <div class="kind">Projeto de estudo</div>
+        <h3>Patrimônio City</h3>
+        <p>Um jogo que transforma sua carteira de investimentos em uma cidade: reserva vira cofre, FII vira casa, ETF vira bosque. O mercado sobe, a cidade cresce. Inclui a Cora, uma coruja mentora com IA que explica conceitos sem recomendar ativos.</p>
+        <div class="chips"><span class="chip">Next.js</span><span class="chip">TypeScript</span><span class="chip">Phaser</span><span class="chip">Supabase</span><span class="chip">Playwright</span><span class="chip">GitHub Actions</span></div>
+        <div class="links"><a href="https://www.linkedin.com/in/emersonjnr/recent-activity/all/" target="_blank">Vídeo →</a><span class="wip">Repositório privado</span></div>
+      </article>
+
+      <article class="card">
+        <div class="kind">Projeto de estudo</div>
+        <h3>Influ</h3>
+        <p>Marketplace que conecta influenciadores e marcas do mesmo nível (Bronze a Diamante), com chat, contrato e pagamento retido até a entrega. A IA transforma buscas em linguagem natural em filtros, escreve briefings, resume contratos e detecta tentativas de negociar por fora. Toda função de IA tem um plano B sem IA.</p>
+        <div class="chips"><span class="chip">Next.js</span><span class="chip">PostgreSQL</span><span class="chip">Groq (LLM)</span><span class="chip">Docker</span><span class="chip">MVP</span></div>
+        <div class="links"><span class="wip">Repositório privado · demo em breve</span></div>
+      </article>
+
+      <article class="card">
+        <div class="kind">Projeto de estudo</div>
+        <h3>Estudaí</h3>
+        <p>SaaS de estudo para concursos de professor na Baixada Santista: repetição espaçada (FSRS), simulados com nota por pesos, base regional de provas públicas e assinatura com pagamento online.</p>
+        <div class="chips"><span class="chip">Next.js 16</span><span class="chip">TypeScript</span><span class="chip">Supabase</span><span class="chip">FSRS</span><span class="chip">SaaS</span></div>
+        <div class="links"><span class="wip">Repositório privado · demo em breve</span></div>
+      </article>
+
+      <article class="card">
+        <div class="kind">Projeto de estudo</div>
+        <h3>encontrAI</h3>
+        <p>PWA de eventos e points da Baixada Santista, com o termômetro "Como tá?": quem está no lugar vota em tempo real se está bom, cheio ou vazio.</p>
+        <div class="chips"><span class="chip">Next.js 16</span><span class="chip">Supabase</span><span class="chip">PWA</span><span class="chip">MVP</span></div>
+        <div class="links"><span class="wip">Repositório privado · demo em breve</span></div>
+      </article>
+
+      <article class="card">
+        <div class="kind">Profissional · Clear Software</div>
+        <h3>Agente RAG para Produtividade Empresarial</h3>
+        <p>Agente com a API da OpenAI que orquestra ferramentas como Twilio, Google Calendar, PredictHQ e Shopify, usando PostgreSQL como banco vetorial para busca de contexto.</p>
+        <div class="chips"><span class="chip">OpenAI API</span><span class="chip">LangChain</span><span class="chip">PostgreSQL (vector)</span><span class="chip">Ruby on Rails</span><span class="chip">Next.js</span></div>
+        <div class="links"><span class="wip">Projeto de empresa</span></div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section id="trajetoria">
+  <div class="wrap">
+    <h2>Trajetória</h2>
+    <p class="sub">Uma transição construída com estudo e prática.</p>
+    <div class="timeline">
+      <div class="item"><div class="when">ago 2026 · atual</div><h3>Engenheiro de IA</h3><div class="where">UPBI Data &amp; AI (a GyanSys Company) · Remoto</div><p>PMO digital multiagente com LangGraph, RAG, Azure OpenAI, Copilot Studio e Microsoft Graph.</p></div>
+      <div class="item"><div class="when">ago 2025 · ago 2026</div><h3>Técnico NOC</h3><div class="where">CNL Novo Litoral · Santos</div><p>Monitoramento de 212 km de rodovia, administração de ambiente Microsoft (AD, Windows Server), firewall e VPN. Criou o assistente de troubleshooting com IA local e a POC de chatbot no Fabric.</p></div>
+      <div class="item"><div class="when">mai 2025 · ago 2025</div><h3>Suporte Técnico N1</h3><div class="where">Alloha Fibra · Praia Grande</div><p>Provisionamento de ONUs em redes de fibra óptica, VLANs e diagnóstico de conectividade.</p></div>
+      <div class="item"><div class="when">dez 2024 · mai 2025</div><h3>Auxiliar Técnico de Suporte</h3><div class="where">Multisei Infoshopping · Santos</div><p>Help desk e service desk N1/N2, hardware, redes e automação comercial.</p></div>
+      <div class="item"><div class="when">ago 2023 · fev 2024</div><h3>Desenvolvedor Full Stack (Trainee)</h3><div class="where">Clear Desenvolvimento de Software · Praia Grande</div><p>Agente RAG com OpenAI e PostgreSQL vetorial; React, Next.js e Ruby on Rails.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <h2>Skills</h2>
+    <p class="sub">O que uso no dia a dia.</p>
+    <div class="skills">
+      <div class="skill"><h3>🤖 IA &amp; Agentes</h3><div class="chips"><span class="chip">LangGraph</span><span class="chip">LangChain</span><span class="chip">RAG</span><span class="chip">Embeddings</span><span class="chip">Function Calling</span><span class="chip">Multiagentes</span><span class="chip">MCP</span><span class="chip">Prompt Engineering</span><span class="chip">Ollama</span></div></div>
+      <div class="skill"><h3>☁️ Microsoft &amp; Cloud</h3><div class="chips"><span class="chip">Azure OpenAI</span><span class="chip">Azure AI Search</span><span class="chip">Microsoft Foundry</span><span class="chip">Microsoft Fabric</span><span class="chip">Copilot Studio</span><span class="chip">Power Automate</span><span class="chip">Power Apps</span><span class="chip">Power BI</span><span class="chip">AWS</span><span class="chip">OCI</span></div></div>
+      <div class="skill"><h3>💻 Desenvolvimento &amp; Dados</h3><div class="chips"><span class="chip">Python</span><span class="chip">SQL</span><span class="chip">PySpark</span><span class="chip">PostgreSQL</span><span class="chip">APIs REST</span><span class="chip">React</span><span class="chip">Next.js</span><span class="chip">Git/GitHub</span></div></div>
+      <div class="skill"><h3>🛠️ Infra &amp; Automação</h3><div class="chips"><span class="chip">Linux</span><span class="chip">Windows Server</span><span class="chip">Active Directory</span><span class="chip">Redes</span><span class="chip">Zabbix</span><span class="chip">Grafana</span><span class="chip">Terraform</span><span class="chip">n8n</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="formacao">
+  <div class="wrap">
+    <h2>Formação</h2>
+    <p class="sub">Estudo contínuo.</p>
+    <div class="edu">
+      <ul>
+        <li><b>Tecnólogo em Inteligência Artificial</b>Estácio (EAD) · em andamento</li>
+        <li><b>Pós-graduação em Projetos e Arquitetura de Cloud Computing</b>Estácio (EAD) · 2025–2026</li>
+        <li><b>Sistemas para Internet</b>Estácio (EAD) · 2022–2024</li>
+      </ul>
+      <ul>
+        <li><b>Oracle Cloud Infrastructure Foundations Associate</b>Oracle</li>
+        <li><b>AWS Cloud Practitioner (preparação)</b>Escola da Nuvem</li>
+        <li><b>Fortinet NSE 1</b>Fortinet</li>
+        <li><b>Linux Administrator</b>Linux Force</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="contato" class="contact">
+  <div class="wrap">
+    <h2>Vamos conversar?</h2>
+    <p>Aberto a trocar ideias sobre agentes de IA, automação e Power Platform, e a novas oportunidades.</p>
+    <div class="btns">
+      <a class="btn primary" href="mailto:emerson.oliveira.junior.2001@gmail.com">E-mail</a>
+      <a class="btn" href="https://www.linkedin.com/in/emersonjnr/" target="_blank">LinkedIn</a>
+      <a class="btn" href="https://github.com/emersonjnr" target="_blank">GitHub</a>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 Emerson Junior · Feito com HTML, CSS e uma ajudinha da IA 🤖</footer>
+
+</body>
+</html>
